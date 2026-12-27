@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --surface-white: #ffffff;
+  --surface-paper: #faf8f5;
+  --surface-cream: #f3efe8;
+  --surface-carton-dark: #1e140d;
+  --surface-carton-elevated: #291b12;
+  --ink-primary: #3d2818;
+  --ink-secondary: #694c35;
+  --ink-on-dark: #ffffff;
+  --ink-muted-on-dark: #d8c5ad;
+  --accent-carton: #b08968;
+  --accent-carton-deep: #9a714f;
+  --border-light: #e5dacb;
+  --border-dark: rgba(222, 203, 177, 0.22);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--surface-carton-dark);
+    color: var(--ink-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--surface-white);
+    color: var(--ink-primary);
+  }
+
+  ::selection {
+    background-color: #b08968;
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid #b08968;
+    outline-offset: 3px;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .carton-grid-dark {
+    background-image:
+      linear-gradient(to right, rgba(222, 203, 177, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(222, 203, 177, 0.06) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .carton-grid-light {
+    background-image:
+      linear-gradient(to right, rgba(154, 113, 79, 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(154, 113, 79, 0.07) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .kraft-divider-dark {
+    border-color: rgba(222, 203, 177, 0.18);
+  }
+
+  .kraft-divider-light {
+    border-color: #e5dacb;
+  }
+
+  /* Custom slim scrollbar strictly in White & Carton Brown */
+  .code-scroll::-webkit-scrollbar {
+    height: 8px;
+    width: 8px;
+  }
+  .code-scroll::-webkit-scrollbar-track {
+    background: #1e140d;
+  }
+  .code-scroll::-webkit-scrollbar-thumb {
+    background: #785234;
+    border-radius: 999px;
+  }
+  .code-scroll::-webkit-scrollbar-thumb:hover {
+    background: #b08968;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
